@@ -1,0 +1,39 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Lista de músicas"
+    },
+    {
+      "file": "Musica.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Página da música"
+    },
+    {
+      "file": "Nova.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Cadastro de música"
+    },
+    {
+      "file": "Login.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Login"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
