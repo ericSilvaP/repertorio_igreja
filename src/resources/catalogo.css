@@ -422,6 +422,10 @@ h2 {
   font-weight: 600;
   padding: 2px 0;
 }
+.botao-adicionar-container {
+  display: flex;
+  justify-content: center;
+}
 .botao-adicionar {
   width: 70%;
   min-height: 35px;
