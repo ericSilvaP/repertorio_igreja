@@ -77,9 +77,37 @@ export function Catalogo() {
   }
   function pdf() {
     if (!selecionada) return;
-    const doc = new jsPDF(); doc.setFontSize(18); doc.text(selecionada.titulo, 15, 20); doc.setFontSize(11);
-    doc.text(`${selecionada.artista} · ${selecionada.ministerio?.nome ?? ""}`, 15, 28);
-    const linhas = doc.splitTextToSize(selecionada.letra, 180); doc.text(linhas, 15, 40); doc.save(`${selecionada.titulo.replace(/[^\w]+/g, "-")}.pdf`);
+    const doc = new jsPDF({ format: "a4", unit: "mm" });
+    const margem = 18;
+    const larguraTexto = 174;
+    const limiteInferior = 278;
+    let y = 24;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(18);
+    doc.setTextColor(239, 91, 25);
+    const linhasTitulo = doc.splitTextToSize(selecionada.titulo, larguraTexto);
+    doc.text(linhasTitulo, margem, y);
+    y += linhasTitulo.length * 9;
+
+    doc.setFontSize(14);
+    doc.setTextColor(166, 174, 0);
+    doc.text(selecionada.artista, margem, y);
+    y += 14;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(12);
+    doc.setTextColor(40, 40, 40);
+    const letraLimpa = selecionada.letra.replace(/\r\n/g, "\n").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+    for (const linhaOriginal of letraLimpa.split("\n")) {
+      const linhas = linhaOriginal ? doc.splitTextToSize(linhaOriginal, larguraTexto) : [""];
+      for (const linha of linhas) {
+        if (y > limiteInferior) { doc.addPage(); y = 22; }
+        if (linha) doc.text(linha.replace(/\r\n/g, "\n").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ""), margem, y);
+        y += linha ? 7 : 6;
+      }
+    }
+    doc.save(`${selecionada.titulo.replace(/[^\w]+/g, "-")}.pdf`);
   }
   async function entrar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErro("");
