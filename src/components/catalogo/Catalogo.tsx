@@ -80,7 +80,6 @@ export function Catalogo() {
     const doc = new jsPDF({ format: "a4", unit: "mm" });
     const margem = 18;
     const larguraTexto = 174;
-    const limiteInferior = 278;
     let y = 24;
 
     doc.setFont("helvetica", "bold");
@@ -98,15 +97,8 @@ export function Catalogo() {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     doc.setTextColor(40, 40, 40);
-    const letraLimpa = selecionada.letra.replace(/\r\n/g, "\n").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
-    for (const linhaOriginal of letraLimpa.split("\n")) {
-      const linhas = linhaOriginal ? doc.splitTextToSize(linhaOriginal, larguraTexto) : [""];
-      for (const linha of linhas) {
-        if (y > limiteInferior) { doc.addPage(); y = 22; }
-        if (linha) doc.text(linha.replace(/\r\n/g, "\n").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ""), margem, y);
-        y += linha ? 7 : 6;
-      }
-    }
+    let letraText = doc.splitTextToSize(selecionada.letra, larguraTexto);
+    doc.text(letraText, margem - 3, y, { charSpace: -0.4 });
     doc.save(`${selecionada.titulo.replace(/[^\w]+/g, "-")}.pdf`);
   }
   async function entrar(e: FormEvent<HTMLFormElement>) {
