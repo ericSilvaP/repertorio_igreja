@@ -44,7 +44,7 @@ export function Catalogo() {
   useEffect(() => { carregar(); }, []);
 
   const resultado = useMemo(() => musicas.filter((m) =>
-    (!busca || normalizar(m.titulo).includes(normalizar(busca))) &&
+    (!busca || normalizar(`${m.titulo} ${m.artista}`).includes(normalizar(busca))) &&
     (filtro === "todos" || m.ministerio_id === filtro)
   ), [musicas, busca, filtro]);
   const totalPaginas = Math.max(1, Math.ceil(resultado.length / 10));
