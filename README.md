@@ -4,7 +4,7 @@ PWA para consulta pública e manutenção do repertório dos ministérios. A int
 
 ## Configuração necessária
 
-1. Crie um projeto no [Supabase](https://supabase.com) e execute `supabase/migrations/20261218_catalogo.sql` no **SQL Editor**.
+1. Crie um projeto no [Supabase](https://supabase.com) e execute, na ordem, `supabase/migrations/20261218_catalogo.sql` e `supabase/migrations/20261220_perfis_disponiveis_login.sql` no **SQL Editor**.
 2. Em **Authentication > Providers > Email**, mantenha o provedor Email ativo. Para uso interno, desative a confirmação de e-mail ou confirme cada conta criada manualmente.
 3. Em **Authentication > Users**, crie as contas com estes e-mails internos (e as senhas que serão entregues): `jovens@repertorio.local`, `criancas@repertorio.local`, `mulheres@repertorio.local`, `louvor@repertorio.local` e `geral@repertorio.local`. Se mudar o domínio, ajuste `NEXT_PUBLIC_AUTH_EMAIL_DOMAIN`.
 4. Para cada conta, copie o UUID do usuário e crie o perfil no SQL Editor. Para os ministérios, use o UUID correto de `ministerios`:
